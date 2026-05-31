@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Form Tracker TS",
+  "version": "1.0.0",
+  "description": "TypeScript version of form submit tracker.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://your-api.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon48.png"
+  }
+}
