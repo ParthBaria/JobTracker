@@ -4,8 +4,9 @@ const CopyPlugin = require('copy-webpack-plugin');
 module.exports = {
   mode: 'production',
   entry: {
-    background: './src/background.ts',
-    content: './src/content.ts',
+    background: './src/background/background.ts',
+    content: './src/content/content.ts',
+    popup: './src/popup/popup.tsx',
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
@@ -13,12 +14,12 @@ module.exports = {
     clean: true,
   },
   resolve: {
-    extensions: ['.ts', '.js'],
+    extensions: ['.tsx', '.ts', '.js'],
   },
   module: {
     rules: [
       {
-        test: /\.ts$/,
+        test: /\.tsx?$/,
         use: 'ts-loader',
         exclude: /node_modules/,
       },
@@ -28,7 +29,7 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         { from: 'public/manifest.json', to: 'manifest.json' },
-        // copy icons if you have any
+        { from: 'public/popup.html', to: 'popup.html' },
       ],
     }),
   ],
